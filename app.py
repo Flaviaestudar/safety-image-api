@@ -12,5 +12,15 @@ def health():
         "status": "ok"
     })
 
+@app.route("/annotate", methods=["POST"])
+def annotate():
+
+    data = request.get_json()
+
+    return jsonify({
+        "status": "received",
+        "dados_recebidos": data
+    })
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
